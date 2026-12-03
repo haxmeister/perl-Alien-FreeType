@@ -26,4 +26,8 @@ jobs:
         run: |
           mv "$RUNNER_TEMP/ft-perl" "$RUNNER_TEMP/ft-relocated"
           perl tools/test-installed.pl "$RUNNER_TEMP/ft-relocated"
-      - run: make dist
+      - name: Check release archive
+        run: |
+          make dist
+          version=$(perl -MExtUtils::MakeMaker -e 'print MM->parse_version("lib/Alien/FreeType.pm")')
+          sh tools/check-dist.sh "Alien-FreeType-$version.tar.gz"
